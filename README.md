@@ -1,76 +1,115 @@
 # Blog REST API (FastAPI)
 
-A backend RESTful API built with **FastAPI**, **SQLAlchemy**, and **PostgreSQL** supporting user authentication with JWT, blog post CRUD operations, search, and pagination, along with interactive Swagger/OpenAPI documentation.
-
----
+A backend RESTful API developed using **Python, FastAPI, SQLAlchemy, and PostgreSQL**. This project provides secure user authentication using JWT, blog post CRUD operations, search functionality, and pagination with interactive Swagger/OpenAPI documentation.
 
 ## Tech Stack
 
-- **Framework:** FastAPI
 - **Language:** Python 3.x
-- **ORM & Database:** SQLAlchemy, PostgreSQL
+- **Framework:** FastAPI
+- **ORM:** SQLAlchemy
+- **Database:** PostgreSQL
 - **Authentication:** JWT (JSON Web Tokens)
-- **API Documentation:** Swagger UI (`/docs`) & ReDoc (`/redoc`)
+- **Validation:** Pydantic
+- **API Documentation:** Swagger UI and ReDoc
 - **API Testing:** Postman
-
----
 
 ## Key Features
 
-- **Authentication (`auth.py`):** User registration, login, and JWT token generation/verification for protected routes.
-- **Database & Models (`database.py`, `models.py`):** SQLAlchemy database session setup and relational models for users and blog posts.
-- **Request/Response Validation (`schemas.py`):** Pydantic schemas for clean input validation and structured API responses.
-- **CRUD, Search & Pagination (`main.py`):** Create, read, update, and delete blog posts with search and pagination support.
-
----
+- **User Authentication:** User registration and login with JWT token generation and verification.
+- **Secure API Endpoints:** Authentication-based access to protected routes.
+- **Blog CRUD Operations:** Create, retrieve, update, and delete blog posts.
+- **Search Functionality:** Search blog posts using supported search parameters.
+- **Pagination:** Retrieve blog posts in organized pages.
+- **Database Integration:** PostgreSQL database integration using SQLAlchemy ORM.
+- **Data Validation:** Pydantic schemas for request and response validation.
+- **API Documentation:** Interactive API documentation using Swagger UI and ReDoc.
 
 ## Project Structure
 
 ```text
 Blog-Api-Project/
-├── auth.py        # Authentication & JWT logic
-├── database.py    # Database connection & session management
-├── main.py        # FastAPI app instance & API endpoints
-├── models.py      # SQLAlchemy ORM models
-├── schemas.py     # Pydantic request/response schemas
+├── auth.py        # Authentication and JWT logic
+├── database.py    # Database connection and session management
+├── main.py        # FastAPI application and API endpoints
+├── models.py      # SQLAlchemy database models
+├── schemas.py     # Pydantic request and response schemas
 └── README.md
 ```
 
+## Local Setup & Installation
 
-Local Setup & Installation
-Clone the repository
+### 1. Clone the Repository
 
-Bash
-git clone [https://github.com/pournima-patil/Blog-Api-Project.git](https://github.com/pournima-patil/Blog-Api-Project.git)
+```bash
+git clone https://github.com/pournima-patil/Blog-Api-Project.git
 cd Blog-Api-Project
-Create and activate a virtual environment
+```
 
-Bash
+### 2. Create a Virtual Environment
+
+```bash
 python -m venv venv
-# Windows
+```
+
+### 3. Activate the Virtual Environment
+
+**Windows:**
+
+```bash
 venv\Scripts\activate
-# macOS/Linux
+```
+
+**macOS/Linux:**
+
+```bash
 source venv/bin/activate
-Install dependencies
+```
 
-Bash
-pip install fastapi uvicorn sqlalchemy psycopg2-binary python-jose passlib[bcrypt]
-Configure database & environment variables
+### 4. Install Dependencies
 
-Set your PostgreSQL connection URL and JWT secret key in database.py / auth.py (or via environment variables) before starting the server.
+```bash
+pip install fastapi uvicorn sqlalchemy psycopg2-binary python-jose passlib[bcrypt] pydantic
+```
 
-Run the development server
+### 5. Configure Database and Environment Variables
 
-Bash
+Configure your PostgreSQL database connection and JWT secret key in the appropriate configuration files or environment variables.
+
+Do not commit database passwords, secret keys, or other sensitive credentials to GitHub.
+
+### 6. Run the Development Server
+
+```bash
 uvicorn main:app --reload
-Interactive API Docs
-Once the server is running:
+```
 
-Swagger UI: http://127.0.0.1:8000/docs
+The API will be available at:
 
-ReDoc: http://127.0.0.1:8000/redoc
+```text
+http://127.0.0.1:8000/
+```
 
-For protected endpoints, pass the JWT token in the Authorization header:
+## API Documentation
 
-HTTP
+Once the development server is running, access the interactive API documentation:
+
+- **Swagger UI:** http://127.0.0.1:8000/docs
+- **ReDoc:** http://127.0.0.1:8000/redoc
+
+## API Authentication
+
+For protected endpoints, include your JWT access token in the Authorization header:
+
+```http
 Authorization: Bearer <your_jwt_token>
+```
+
+## Testing
+
+API endpoints can be tested using Postman and the built-in Swagger UI documentation.
+
+## Author
+
+**Pournima Patil**
+
+Python Backend Developer | FastAPI | Django | REST APIs
